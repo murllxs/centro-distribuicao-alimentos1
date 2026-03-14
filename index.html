@@ -1,253 +1,349 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centro de Distribuição - Famílias Prioritárias</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 10px;
-            background-color: #f4f4f4;
-        }
-        h1, h2 {
-            color: #2c5530;
-            text-align: center;
-        }
-        .section {
-            background: white;
-            margin: 10px 0;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        form {
-            display: grid;
-            gap: 10px;
-        }
-        input, select, button {
-            padding: 12px;
-            font-size: 16px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        button {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-        button:hover {
-            background-color: #45a049;
-        }
-        button.danger {
-            background-color: #f44336;
-        }
-        button.danger:hover {
-            background-color: #da190b;
-        }
-        .total {
-            font-weight: bold;
-            font-size: 18px;
-            color: #2c5530;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            overflow-x: auto;
-            display: block;
-            white-space: nowrap;
-        }
-        th, td {
-            padding: 8px 4px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-            font-size: 14px;
-        }
-        th {
-            background-color: #4CAF50;
-            color: white;
-            position: sticky;
-            top: 0;
-        }
-        .low-stock {
-            background-color: #fff3cd !important;
-        }
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            overflow-y: auto;
-        }
-        .modal-content {
-            background-color: white;
-            margin: 5% auto;
-            padding: 20px;
-            border-radius: 8px;
-            width: 95%;
-            max-width: 500px;
-        }
-        .close {
-            color: #aaa;
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .close:hover {
-            color: black;
-        }
-        /* Mobile improvements */
-        @media (max-width: 768px) {
-            body {
-                padding: 5px;
-            }
-            .section {
-                padding: 10px;
-                margin: 5px 0;
-            }
-            table {
-                font-size: 12px;
-            }
-            th, td {
-                padding: 6px 2px;
-            }
-            input, select, button {
-                font-size: 16px; /* Prevent zoom */
-            }
-            form {
-                grid-template-columns: 1fr;
-            }
-        }
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.5em;
-            }
-            .modal-content {
-                margin: 2% auto;
-                width: 98%;
-                padding: 15px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centro de Distribuição</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:10px;
+}
+
+.section{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:8px;
+}
+
+h1,h2{
+text-align:center;
+color:#2c5530;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input,select,button{
+padding:10px;
+font-size:16px;
+}
+
+button{
+background:#4CAF50;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+}
+
+th,td{
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+
+th{
+background:#4CAF50;
+color:white;
+}
+
+.total{
+font-weight:bold;
+margin-bottom:10px;
+}
+</style>
 </head>
+
 <body>
-    <h1>🏪 Centro de Distribuição - Famílias Prioritárias</h1>
 
-    <div class="section">
-        <h2>📥 Entrada de Alimentos</h2>
-        <form id="entradaForm">
-            <label>Nome do Alimento:</label>
-            <input type="text" id="entradaNome" required>
-            <label>Quantidade (kg):</label>
-            <input type="number" id="entradaQtde" min="0" step="0.1" required>
-            <button type="submit">Adicionar Entrada</button>
-        </form>
-    </div>
+<h1>🏪 Centro de Distribuição</h1>
 
-    <div class="section">
-        <h2>📤 Saída para Famílias</h2>
-        <form id="saidaForm">
-            <label>Nome do Alimento:</label>
-            <select id="saidaNome" required>
-                <option value="">Selecione um alimento</option>
-            </select>
-            <label>Quantidade (kg):</label>
-            <input type="number" id="saidaQtde" min="0" step="0.1" required>
-            <label>Família Destinatária:</label>
-            <input type="text" id="familiaNome" placeholder="ex: Família Silva" required>
-            <button type="submit">Registrar Saída</button>
-        </form>
-    </div>
+<div class="section">
 
-    <div class="section">
-        <h2>📊 Estoque Atual</h2>
-        <div id="totalEstoque" class="total"></div>
-        <table id="estoqueTable">
-            <thead>
-                <tr>
-                    <th>Alimento</th>
-                    <th>Estoque (kg)</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </div>
+<h2>📥 Entrada de Alimentos</h2>
 
-    <div class="section">
-        <h2>📋 Histórico de Movimentações</h2>
-        <table id="historicoTable">
-            <thead>
-                <tr>
-                    <th>Data/Hora</th>
-                    <th>Tipo</th>
-                    <th>Alimento</th>
-                    <th>Qtde</th>
-                    <th>Família</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </div>
+<form id="entradaForm">
 
-    <!-- Modal Edição -->
-    <div id="editModal" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="fecharModal()">&times;</span>
-            <h3>Editar Movimentação</h3>
-            <form id="editForm">
-                <input type="hidden" id="editIndex">
-                <label>Data:</label>
-                <input type="text" id="editData" readonly>
-                <label>Tipo:</label>
-                <select id="editTipo">
-                    <option value="ENTRADA">ENTRADA</option>
-                    <option value="SAÍDA">SAÍDA</option>
-                    <option value="AJUSTE">AJUSTE</option>
-                </select>
-                <label>Alimento:</label>
-                <input type="text" id="editAlimento">
-                <label>Qtde (kg):</label>
-                <input type="number" id="editQtde" step="0.1">
-                <label>Família:</label>
-                <input type="text" id="editFamilia">
-                <button type="submit">Salvar</button>
-                <button type="button" onclick="fecharModal()">Cancelar</button>
-            </form>
-        </div>
-    </div>
+<input type="text" id="entradaNome" placeholder="Nome do alimento" required>
 
-    <script>
-        let estoque = JSON.parse(localStorage.getItem('estoque')) || {};
-        let historico = JSON.parse(localStorage.getItem('historico')) || [];
-        let editandoIndex = -1;
+<input type="number" id="entradaQtde" placeholder="Quantidade (kg)" step="0.1" required>
 
-        function salvarDados() {
-            localStorage.setItem('estoque', JSON.stringify(estoque));
-            localStorage.setItem('historico', JSON.stringify(historico));
-        }
+<button type="submit">Adicionar</button>
 
-        // ... (mesmo JS anterior, omitido para brevidade - full code as before)
+</form>
 
-        // Inicializar
-        atualizarTabelaEstoque();
-        atualizarHistorico();
-    </script>
-    
+</div>
+
+
+<div class="section">
+
+<h2>📤 Saída para Famílias</h2>
+
+<form id="saidaForm">
+
+<select id="saidaNome" required>
+<option value="">Selecione um alimento</option>
+</select>
+
+<input type="number" id="saidaQtde" placeholder="Quantidade (kg)" step="0.1" required>
+
+<input type="text" id="familiaNome" placeholder="Família" required>
+
+<button type="submit">Registrar saída</button>
+
+</form>
+
+</div>
+
+
+<div class="section">
+
+<h2>📊 Estoque Atual</h2>
+
+<div id="totalEstoque" class="total"></div>
+
+<table>
+
+<thead>
+<tr>
+<th>Alimento</th>
+<th>Quantidade (kg)</th>
+</tr>
+</thead>
+
+<tbody id="estoqueBody"></tbody>
+
+</table>
+
+</div>
+
+
+<div class="section">
+
+<h2>📋 Histórico</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Data</th>
+<th>Tipo</th>
+<th>Alimento</th>
+<th>Qtde</th>
+<th>Família</th>
+</tr>
+</thead>
+
+<tbody id="historicoBody"></tbody>
+
+</table>
+
+</div>
+
+
+<script>
+
+let estoque = JSON.parse(localStorage.getItem("estoque")) || {}
+
+let historico = JSON.parse(localStorage.getItem("historico")) || []
+
+
+function salvar(){
+
+localStorage.setItem("estoque",JSON.stringify(estoque))
+
+localStorage.setItem("historico",JSON.stringify(historico))
+
+}
+
+
+function atualizarSelect(){
+
+let select = document.getElementById("saidaNome")
+
+select.innerHTML = '<option value="">Selecione um alimento</option>'
+
+for(let alimento in estoque){
+
+if(estoque[alimento] > 0){
+
+let op = document.createElement("option")
+
+op.value = alimento
+
+op.textContent = alimento
+
+select.appendChild(op)
+
+}
+
+}
+
+}
+
+
+function atualizarEstoque(){
+
+let body = document.getElementById("estoqueBody")
+
+body.innerHTML=""
+
+let total = 0
+
+for(let alimento in estoque){
+
+let tr = document.createElement("tr")
+
+let td1 = document.createElement("td")
+td1.textContent = alimento
+
+let td2 = document.createElement("td")
+td2.textContent = estoque[alimento].toFixed(1)
+
+tr.appendChild(td1)
+tr.appendChild(td2)
+
+body.appendChild(tr)
+
+total += estoque[alimento]
+
+}
+
+document.getElementById("totalEstoque").innerText = "Total em estoque: " + total.toFixed(1) + " kg"
+
+atualizarSelect()
+
+}
+
+
+function atualizarHistorico(){
+
+let body = document.getElementById("historicoBody")
+
+body.innerHTML=""
+
+historico.forEach(item=>{
+
+let tr = document.createElement("tr")
+
+tr.innerHTML = `
+<td>${item.data}</td>
+<td>${item.tipo}</td>
+<td>${item.alimento}</td>
+<td>${item.qtde}</td>
+<td>${item.familia || "-"}</td>
+`
+
+body.appendChild(tr)
+
+})
+
+}
+
+
+
+document.getElementById("entradaForm").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let nome = document.getElementById("entradaNome").value
+
+let qtde = parseFloat(document.getElementById("entradaQtde").value)
+
+if(!estoque[nome]){
+
+estoque[nome] = 0
+
+}
+
+estoque[nome]+=qtde
+
+historico.push({
+
+data:new Date().toLocaleString(),
+
+tipo:"ENTRADA",
+
+alimento:nome,
+
+qtde:qtde
+
+})
+
+salvar()
+
+atualizarEstoque()
+
+atualizarHistorico()
+
+this.reset()
+
+})
+
+
+
+document.getElementById("saidaForm").addEventListener("submit",function(e){
+
+e.preventDefault()
+
+let nome = document.getElementById("saidaNome").value
+
+let qtde = parseFloat(document.getElementById("saidaQtde").value)
+
+let familia = document.getElementById("familiaNome").value
+
+if(estoque[nome] < qtde){
+
+alert("Estoque insuficiente")
+
+return
+
+}
+
+estoque[nome]-=qtde
+
+historico.push({
+
+data:new Date().toLocaleString(),
+
+tipo:"SAÍDA",
+
+alimento:nome,
+
+qtde:qtde,
+
+familia:familia
+
+})
+
+salvar()
+
+atualizarEstoque()
+
+atualizarHistorico()
+
+this.reset()
+
+})
+
+
+
+atualizarEstoque()
+
+atualizarHistorico()
+
+</script>
+
 </body>
 </html>
